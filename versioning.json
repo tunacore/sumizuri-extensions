@@ -15,6 +15,21 @@
       "tags": ["hentai"],
       "hosts": ["hentaifox.com", "*.hentaifox.com"],
       "sha256": "f6fbd1a04cacee1d33d158f3e647f333b20f690a0d650901f743d5576bfbea17"
+    },
+    {
+      "id": "hahomoe",
+      "name": "haho.moe",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://haho.moe",
+      "iconUrl": "https://haho.moe/favicon.ico",
+      "description": "Anime・Hentai streaming",
+      "capabilities": ["browse", "search", "details", "chapters", "videos"],
+      "language": "en",
+      "contentRating": "adult",
+      "tags": ["hentai"],
+      "hosts": ["haho.moe", "filegasm.com", "*.filegasm.com"],
+      "sha256": "bec519a8fe01a2cd6ee1c00249ff487ed30a35db9af4aa0e5bcbcda09e42cac4"
     }
   ]
 }
