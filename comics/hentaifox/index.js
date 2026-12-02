@@ -107,19 +107,16 @@ function parseReaderPage(html, expectedPage, expectedTotal) {
   return { image, total };
 }
 
-async function mapWithLimit(items, limit, task) {
-  const results = new Array(items.length);
-  let cursor = 0;
-  async function worker() {
-    while (cursor < items.length) {
-      const index = cursor;
-      cursor += 1;
-      results[index] = await task(items[index]);
-    }
+function pageImageURLs(firstImage, total) {
+  const match = /^(https:\/\/[^?#]+\/)(\d+)(\.(?:webp|jpe?g|png))(?:\?([^#]*))?$/i.exec(firstImage);
+  if (!match || Number(match[2]) !== 1) {
+    throw new Error('HentaiFox full-size image address does not use numbered pages');
   }
-  const workers = Math.min(limit, items.length);
-  await Promise.all(Array.from({ length: workers }, () => worker()));
-  return results;
+  if (!Number.isInteger(total) || total < 1 || total > 10000) {
+    throw new Error(`HentaiFox returned an unsupported page count (${total})`);
+  }
+  const query = match[4] ? `?${match[4]}` : '';
+  return Array.from({ length: total }, (_, index) => `${match[1]}${index + 1}${match[3]}${query}`);
 }
 
 class Source {
@@ -204,16 +201,10 @@ class Source {
   async getChapterDetails(mangaId) {
     const gallery = galleryURL(mangaId);
     const first = parseReaderPage(await getHTML(readerURL(mangaId, 1), gallery), 1);
-    if (first.total > 500) throw new Error(`HentaiFox gallery is unusually large (${first.total} pages)`);
-    const remaining = Array.from({ length: first.total - 1 }, (_, index) => index + 2);
-    const later = await mapWithLimit(remaining, 4, async (page) => {
-      const html = await getHTML(readerURL(mangaId, page), gallery);
-      return parseReaderPage(html, page, first.total).image;
-    });
     return {
       id: 'gallery',
       mangaId: String(mangaId),
-      pages: [first.image].concat(later),
+      pages: pageImageURLs(first.image, first.total),
       referer: gallery,
     };
   }
