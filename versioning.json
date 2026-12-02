@@ -1,4 +1,20 @@
 {
   "repositoryName": "sumizuri-extensions",
-  "sources": []
+  "sources": [
+    {
+      "id": "hentaifox",
+      "name": "HentaiFox",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://hentaifox.com",
+      "iconUrl": "https://hentaifox.com/images/logo.png",
+      "description": "Comics\n\nCatalog・100,000+",
+      "capabilities": ["browse", "search", "details", "chapters", "reader"],
+      "language": "en",
+      "contentRating": "adult",
+      "tags": ["hentai"],
+      "hosts": ["hentaifox.com", "*.hentaifox.com"],
+      "sha256": "d6e3cecf33dde2b7b3432c166f460a051da6a14f3bf4ad75d2d44f6fae32c71a"
+    }
+  ]
 }
