@@ -53,7 +53,7 @@ function cardsFromHTML(html) {
   const $ = cheerio.load(html);
   const cards = [];
   const seen = {};
-  $('#lc_galleries .thumb').each((_, node) => {
+  $('.lc_galleries .thumb').each((_, node) => {
     const card = $(node);
     const href = card.find('a[href*="/gallery/"]').first().attr('href');
     const id = galleryId(href);
