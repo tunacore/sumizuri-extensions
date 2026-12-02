@@ -30,6 +30,20 @@
       "tags": ["hentai"],
       "hosts": ["haho.moe", "filegasm.com", "*.filegasm.com"],
       "sha256": "bec519a8fe01a2cd6ee1c00249ff487ed30a35db9af4aa0e5bcbcda09e42cac4"
+    },
+    {
+      "id": "comix",
+      "name": "Comix",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://comix.to",
+      "iconUrl": "https://comix.to/assets/uploads/35595e3de3c99889c1bd2c56f3e3714fc0c457.png",
+      "description": "Comics・Manga, manhwa, and manhua",
+      "capabilities": ["browse", "search", "details", "chapters", "reader"],
+      "language": "en",
+      "contentRating": "adult",
+      "tags": ["explicit"],
+      "sha256": "8b5d259f6472a3978fed77761c2666284e2f5c63f760a7b07f3ead1ce17ecd4d"
     }
   ]
 }
