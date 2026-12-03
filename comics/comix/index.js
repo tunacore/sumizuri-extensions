@@ -2,6 +2,8 @@ const BASE_URL = 'https://comix.to';
 const API_URL = `${BASE_URL}/api/v1`;
 const manager = App.createRequestManager({ rateLimit: { requestsPerSecond: 2, requestsPerMinute: 60 } });
 let siteKeyCache;
+let verificationPromise;
+let verificationAttemptedAt = 0;
 
 function clean(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
@@ -23,7 +25,7 @@ function alternateImageURL(value, alternateDomain) {
   return `https://${label}.${alternateDomain}${match[2] || '/'}?${query.join('&')}`;
 }
 
-async function request(url, headers) {
+async function performRequest(url, headers) {
   const response = await manager.schedule(App.createRequest({
     url,
     headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-Rt': '0', ...(headers || {}) },
@@ -33,10 +35,40 @@ async function request(url, headers) {
     const body = String(response.data || '');
     let refusal = {};
     try { refusal = JSON.parse(body); } catch (_) {}
-    if (refusal.error === 'captcha_required') throw new Error('Comix requires a site security check; open the site in a browser and try later');
+    if (refusal.error === 'captcha_required') {
+      const error = new Error('Comix requires a site security check');
+      error.code = 'COMIX_CAPTCHA_REQUIRED';
+      throw error;
+    }
     throw new Error(`Comix returned HTTP ${response.status}${refusal.message ? `: ${refusal.message}` : ''}`);
   }
   return { data: response.data, headers: responseHeaders };
+}
+
+async function request(url, headers) {
+  try {
+    return await performRequest(url, headers);
+  } catch (error) {
+    if (error.code !== 'COMIX_CAPTCHA_REQUIRED') throw error;
+
+    // A security check needs the reader. Share one browser prompt across concurrent calls
+    // and avoid reopening it repeatedly if Comix still refuses the API afterward.
+    if (!verificationPromise && Date.now() - verificationAttemptedAt > 3 * 60 * 1000) {
+      verificationAttemptedAt = Date.now();
+      verificationPromise = App.requestBrowserVerification({ url: `${BASE_URL}/` })
+        .finally(() => { verificationPromise = undefined; });
+    }
+    if (verificationPromise) await verificationPromise;
+
+    try {
+      return await performRequest(url, headers);
+    } catch (retryError) {
+      if (retryError.code === 'COMIX_CAPTCHA_REQUIRED') {
+        throw new Error('Comix still blocks its API after the site security check. Try again later.');
+      }
+      throw retryError;
+    }
+  }
 }
 
 async function requestText(url) {
