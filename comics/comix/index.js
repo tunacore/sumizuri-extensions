@@ -407,6 +407,7 @@ class Source {
       id: String(chapterId),
       mangaId: String(mangaId),
       pages,
+      headers: { Referer: '' },
     };
   }
 }
