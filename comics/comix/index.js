@@ -51,6 +51,10 @@ async function request(url, headers) {
   } catch (error) {
     if (error.code !== 'COMIX_CAPTCHA_REQUIRED') throw error;
 
+    if (typeof App.requestBrowserVerification !== 'function') {
+      throw new Error('Comix requires a site security check, but this Sumizuri version cannot open a verification page from an extension. Update Sumizuri or try again after Comix allows API access.');
+    }
+
     // A security check needs the reader. Share one browser prompt across concurrent calls
     // and avoid reopening it repeatedly if Comix still refuses the API afterward.
     if (!verificationPromise && Date.now() - verificationAttemptedAt > 3 * 60 * 1000) {
