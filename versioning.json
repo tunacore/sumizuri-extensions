@@ -34,7 +34,7 @@
     {
       "id": "comix",
       "name": "Comix",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://comix.to",
       "iconUrl": "https://comix.to/assets/uploads/35595e3de3c99889c1bd2c56f3e3714fc0c457.png",
@@ -43,7 +43,8 @@
       "language": "en",
       "contentRating": "adult",
       "tags": ["explicit"],
-      "sha256": "10358edfa1df586f103ca1a54a3988cad299b751c381e1ce0cd25101cd4e62d8"
+      "hosts": ["comix.to"],
+      "sha256": "3580640b7ba48be9704767e736b0fc5ea81e0f287e3c80b6ef16838f914273de"
     }
   ]
 }
