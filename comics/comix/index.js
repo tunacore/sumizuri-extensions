@@ -89,6 +89,43 @@ function runtimePrelude() {
     `globalThis.__r=(a,b,c)=>(c=a!=null?Object.create(Object.getPrototypeOf(a)):{},((t,e)=>{if(e&&typeof e==='object'||typeof e==='function')for(const k of Object.getOwnPropertyNames(e))if(!Object.prototype.hasOwnProperty.call(t,k)&&k!=='default')Object.defineProperty(t,k,{get:()=>e[k],enumerable:true});return t})(Object.defineProperty(c,'default',{value:a,enumerable:true}),a));`;
 }
 
+function browserKeyScript(moduleURL, registryName) {
+  const source = JSON.stringify(moduleURL);
+  const registry = JSON.stringify(registryName);
+  return `import(${source}).then(()=>{try{` +
+    `const root=globalThis[${registry}];let key;` +
+    `if(root)for(const name of Object.getOwnPropertyNames(root)){try{const item=root[name];` +
+    `if(item&&typeof item.kid==='string'&&typeof item.material==='function'){key=item;break}}catch(_){}}` +
+    `if(!key)throw new Error('Comix secure module did not expose its public key');` +
+    `const material=key.material();if(!material||material.length!==1088)throw new Error('Comix public key has an unexpected format');` +
+    `__reportResult({id:key.kid,material:Array.from(material)});` +
+    `}catch(error){__reportError(String(error&&error.message||error))}})` +
+    `.catch(error=>__reportError(String(error&&error.message||error)));`;
+}
+
+async function readSiteKeyInBrowser(core, mainURL) {
+  const secureName = /from["']\.\/(secure-[\w-]+\.js)["']/.exec(core)?.[1];
+  if (!secureName) return undefined;
+  const secureURL = `${mainURL.slice(0, mainURL.lastIndexOf('/') + 1)}${secureName}`;
+  const secure = await requestText(secureURL);
+  const registryName = /,\s*([\w$]+)=([\w$]+)\.\1\|\|\(\2\.\1=/.exec(secure)?.[1];
+  if (!registryName) throw new Error('Comix secure client did not identify its key registry');
+  if (typeof App.executeInWebView !== 'function') {
+    throw new Error('Comix now keeps its public API key in browser code; update Sumizuri to read it');
+  }
+  const result = await App.executeInWebView({
+    url: `${BASE_URL}/`,
+    script: browserKeyScript(secureURL, registryName),
+    timeoutMs: 30000,
+  });
+  if (!result || 'error' in result) throw new Error(`Could not read Comix API key in its browser: ${result?.error || 'no result'}`);
+  const key = result.value;
+  if (!key || typeof key.id !== 'string' || !Array.isArray(key.material) || key.material.length !== 1088) {
+    throw new Error('Comix browser returned an invalid public API key');
+  }
+  return { id: key.id, material: key.material };
+}
+
 async function readSiteKey() {
   if (siteKeyCache) return siteKeyCache;
   const home = await requestText(`${BASE_URL}/`);
@@ -99,6 +136,11 @@ async function readSiteKey() {
   if (!coreName) throw new Error('Comix main client script did not identify its API module');
   const coreURL = `${mainURL.slice(0, mainURL.lastIndexOf('/') + 1)}${coreName}`;
   let core = await requestText(coreURL);
+  const browserKey = await readSiteKeyInBrowser(core, mainURL);
+  if (browserKey) {
+    siteKeyCache = browserKey;
+    return browserKey;
+  }
   core = core
     .replace(/import\{n as ([\w$]+),r as ([\w$]+),t as ([\w$]+)\}from"[^"]*";?/g, (_, n, r, t) => `const ${n}=globalThis.__n,${r}=globalThis.__r,${t}=globalThis.__t;`)
     .replace(/export\{[^}]*\};?/g, '');
