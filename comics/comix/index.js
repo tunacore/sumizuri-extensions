@@ -3,7 +3,6 @@ const API_URL = `${BASE_URL}/api/v1`;
 const manager = App.createRequestManager({ rateLimit: { requestsPerSecond: 2, requestsPerMinute: 60 } });
 let siteKeyCache;
 let verificationPromise;
-let verificationAttemptedAt = 0;
 
 function clean(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
@@ -55,10 +54,8 @@ async function request(url, headers) {
       throw new Error('Comix requires a site security check, but this Sumizuri version cannot open a verification page from an extension. Update Sumizuri or try again after Comix allows API access.');
     }
 
-    // A security check needs the reader. Share one browser prompt across concurrent calls
-    // and avoid reopening it repeatedly if Comix still refuses the API afterward.
-    if (!verificationPromise && Date.now() - verificationAttemptedAt > 3 * 60 * 1000) {
-      verificationAttemptedAt = Date.now();
+    // A check needs the reader. Share one prompt across concurrent requests from this source.
+    if (!verificationPromise) {
       verificationPromise = App.requestBrowserVerification({ url: `${BASE_URL}/` })
         .finally(() => { verificationPromise = undefined; });
     }
