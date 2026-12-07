@@ -457,7 +457,7 @@ class Source {
         mangaId: String(mangaId),
         name: `${volume}Chapter ${number}${suffix ? `: ${suffix}` : ''}`,
         number: Number(chapter.number),
-        scanlator: clean(group || creator || (chapter.isOfficial ? 'Official' : '')) || undefined,
+        group: clean(group || creator || (chapter.isOfficial ? 'Official' : '')) || undefined,
         webURL: absoluteURL(chapter.url),
       };
     });
