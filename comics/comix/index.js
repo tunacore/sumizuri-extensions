@@ -1,4 +1,4 @@
-const BASE_URL = 'https://comix.to';
+const BASE_URL = 'https://comix.ws';
 const API_URL = `${BASE_URL}/api/v1`;
 const manager = App.createRequestManager({ rateLimit: { requestsPerSecond: 2, requestsPerMinute: 60 } });
 let siteKeyCache;
