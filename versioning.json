@@ -49,17 +49,17 @@
     {
       "id": "comix",
       "name": "Comix",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "medium": "comics",
-      "website": "https://comix.to",
-      "iconUrl": "https://comix.to/assets/uploads/35595e3de3c99889c1bd2c56f3e3714fc0c457.png",
+      "website": "https://comix.ws",
+      "iconUrl": "https://favicon.run/favicon?domain=comix.ws&sz=256",
       "description": "Comics・Manga, manhwa, and manhua",
       "capabilities": ["browse", "search", "details", "chapters", "reader"],
       "language": "en",
       "contentRating": "adult",
       "tags": ["explicit"],
-      "hosts": ["comix.to"],
-      "sha256": "8cad7a19f1d93d827bf636134b82694239220d27ffed182973a6fb26d6410272"
+      "hosts": ["comix.ws"],
+      "sha256": "efd4f5931631eb158f43e32792ea067092e6a344d8103ac8b62650071c8709f5"
     }
   ]
 }
