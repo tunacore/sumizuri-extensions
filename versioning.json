@@ -2,6 +2,21 @@
   "repositoryName": "Tunacore's Sumizuri Extensions",
   "sources": [
     {
+      "id": "hentaihaven",
+      "name": "HentaiHaven",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://hentaihaven.com",
+      "iconUrl": "https://hentaihaven.com/wp-content/uploads/2022/02/cropped-cropped-hentaihavenico-192x1921-1-192x192.png",
+      "description": "Anime・Hentai streaming",
+      "capabilities": ["browse", "search", "details", "chapters", "videos"],
+      "language": "en",
+      "contentRating": "adult",
+      "tags": ["hentai"],
+      "hosts": ["hentaihaven.com", "*.hentaihaven.com", "img.hentaihaven.xxx", "octopusmanifest.org", "master-lengs.org", "*.porngamex.com"],
+      "sha256": "4db1ba2308f76ab9462ce135eb81a9c8fbd0fc06ef45b839dfc21fd0bc15f781"
+    },
+    {
       "id": "hentaifox",
       "name": "HentaiFox",
       "version": "1.0.0",
