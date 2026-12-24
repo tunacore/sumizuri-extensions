@@ -26,7 +26,9 @@ class Source {
       const id = BASE + '/hentai/' + slug;
       const seriesTitle = title.trim().replace(/\s+-\s+\d+$/, '');
       if (results.some(item => item.mangaId === id)) return;
-      results.push({ mangaId: id, title: seriesTitle, image: image.indexOf('http') === 0 ? image : BASE + image });
+      const imageUrl = image.indexOf('http') === 0 ? image : BASE + image;
+      const seriesCover = imageUrl.slice(0, imageUrl.lastIndexOf('/') + 1) + 'cover-ep-1.webp';
+      results.push({ mangaId: id, title: seriesTitle, image: seriesCover });
     });
     const next = $('a[rel="next"]').attr('href') || '';
     return { results, metadata: next ? { page: page + 1 } : undefined };
