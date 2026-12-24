@@ -4,17 +4,32 @@
     {
       "id": "hentaihaven",
       "name": "HentaiHaven",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "anime",
       "website": "https://hentaihaven.com",
       "iconUrl": "https://hentaihaven.com/wp-content/uploads/2022/02/cropped-cropped-hentaihavenico-192x1921-1-192x192.png",
       "description": "Anime・Hentai streaming",
-      "capabilities": ["browse", "search", "details", "chapters", "videos"],
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
       "language": "en",
       "contentRating": "adult",
-      "tags": ["hentai"],
-      "hosts": ["hentaihaven.com", "*.hentaihaven.com", "img.hentaihaven.xxx", "octopusmanifest.org", "master-lengs.org", "*.porngamex.com"],
-      "sha256": "4db1ba2308f76ab9462ce135eb81a9c8fbd0fc06ef45b839dfc21fd0bc15f781"
+      "tags": [
+        "hentai"
+      ],
+      "hosts": [
+        "hentaihaven.com",
+        "*.hentaihaven.com",
+        "img.hentaihaven.xxx",
+        "octopusmanifest.org",
+        "master-lengs.org",
+        "*.porngamex.com"
+      ],
+      "sha256": "8a7415e2982da786ce103c50788f764235dfd725ffe492038c13055598e6802e"
     },
     {
       "id": "hentaifox",

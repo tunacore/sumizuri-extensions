@@ -12,10 +12,12 @@ function absoluteURL(value) {
   return `${BASE_URL}${value.startsWith('/') ? '' : '/'}${value}`;
 }
 
-async function get(url) {
+async function get(url, referer) {
+  const headers = { Accept: 'text/html,application/xhtml+xml,application/json' };
+  if (referer) headers.Referer = referer;
   const response = await manager.schedule(App.createRequest({
     url,
-    headers: { Accept: 'text/html,application/xhtml+xml' },
+    headers,
   }));
   if (response.status < 200 || response.status >= 300) throw new Error(`HentaiHaven returned HTTP ${response.status}`);
   const html = String(response.data || '');
@@ -162,7 +164,7 @@ function parseEpisodes($, mangaId) {
     const raw = match[1];
     const parsed = raw.match(/^(\d+(?:\.\d+)?)(-.+)?$/);
     const label = clean(link.text());
-    const dateText = label.match(/\b\d{1,2}\s+[A-Za-z]+,?\s+\d{4}\b/)?.[0] || '';
+    const dateText = label.match(/(?:\d{1,2}\s+[A-Za-z]+|[A-Za-z]+\s+\d{1,2}),?\s+\d{4}\b/)?.[0] || '';
     const episodeName = clean(dateText ? label.replace(dateText, '') : label).replace(/[\s,–—-]+$/, '');
     const number = parsed ? Number(parsed[1]) + (parsed[2] ? 0.5 : 0) : undefined;
     const titleMatch = episodeName.match(/Episode\s+\d+(?:\.\d+)?\s*(.*)/i);
@@ -196,7 +198,7 @@ class Source {
           ? `${BASE_URL}/genre/${encodeURIComponent(feed)}/${page > 1 ? `page/${page}/` : ''}`
           : page > 1 ? `${BASE_URL}/page/${page}/` : BASE_URL;
     const parsed = listFromHTML(await get(url));
-    if (!parsed.results.length) {
+    if (!parsed.results.length && !query) {
       const message = query ? `HentaiHaven search returned no titles for “${query}”` : `HentaiHaven returned no titles for ${feed || 'New Hentai'}`;
       throw new Error(message);
     }
@@ -226,14 +228,26 @@ class Source {
       || $('source[data-hhaven-indexable-source]').first().attr('src'));
     if (direct) return [{ url: direct, quality: 'Auto', headers: { Origin: BASE_URL } }];
 
-    const { playerData, apiURL } = playerPayload($, html);
-    const { ciphertext, key } = playerFormData(playerData);
-    const payload = await postPlayerData(apiURL, url, ciphertext, key);
+    const playerURL = absoluteURL($('iframe[src*="/player/"]').first().attr('src'));
+    let payload;
+    if (playerURL) {
+      const series = /[?&]series=([^&]+)/i.exec(playerURL);
+      const episode = /[?&]episode=([^&]+)/i.exec(playerURL);
+      if (!series || !episode) throw new Error('HentaiHaven player URL did not contain series and episode');
+      const apiURL = `${BASE_URL}/api/public/v1/player/source?series=${encodeURIComponent(decodeURIComponent(series[1]))}&episode=${encodeURIComponent(decodeURIComponent(episode[1]))}`;
+      payload = JSON.parse(await get(apiURL, playerURL));
+    } else {
+      const { playerData, apiURL } = playerPayload($, html);
+      const { ciphertext, key } = playerFormData(playerData);
+      payload = await postPlayerData(apiURL, url, ciphertext, key);
+    }
     const data = payload && payload.data;
     const sources = data && Array.isArray(data.sources) ? data.sources : [];
-    if (payload.status !== true || !sources.length) throw new Error('HentaiHaven player API returned no video sources');
+    if (!(payload.success === true || payload.status === true) || !sources.length) {
+      throw new Error('HentaiHaven player API returned no video sources');
+    }
 
-    const auth = payload.authorization || {};
+    const auth = data.authorization || payload.authorization || {};
     const headers = { Origin: BASE_URL };
     if (auth.token) headers['X-Video-Token'] = String(auth.token);
     if (auth.expiration) headers['X-Video-Expiration'] = String(auth.expiration);
