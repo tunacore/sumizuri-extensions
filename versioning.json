@@ -138,7 +138,7 @@
     {
       "id": "hstream",
       "name": "hstream.moe",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "anime",
       "website": "https://hstream.moe",
       "description": "Anime・Hentai streaming",
@@ -164,7 +164,7 @@
         "reddit.com",
         "www.reddit.com"
       ],
-      "sha256": "7aa1b991dedb178f8c4195fd076a602066125939c2c8cc246b90bd28188023c8",
+      "sha256": "b408cf163d02cfe43840bf5c5bd924f279b2a52f7438c1f055829a61f41821bb",
       "tags": [
         "hentai"
       ],

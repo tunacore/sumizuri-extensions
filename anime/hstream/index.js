@@ -39,7 +39,8 @@ class Source {
     if (response.status < 200 || response.status >= 400) throw new Error('Episode request failed: ' + response.status);
     const $ = cheerio.load(response.data);
     const title = $('h1').first().text().trim() || $('meta[property="og:title"]').attr('content') || '';
-    const image = $('meta[property="og:image"]').attr('content') || $('img').first().attr('src') || '';
+    const imagePath = $('main img').first().attr('src') || $('meta[property="og:image"]').attr('content') || $('img').first().attr('src') || '';
+    const image = imagePath.indexOf('http') === 0 ? imagePath : BASE + (imagePath.charAt(0) === '/' ? imagePath : '/' + imagePath);
     const desc = $('meta[name="description"]').attr('content') || '';
     const tags = [];
     $('a[href*="/tag/"], a[href*="/genre/"]').each((_, el) => {
