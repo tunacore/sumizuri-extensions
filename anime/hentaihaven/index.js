@@ -254,10 +254,7 @@ class Source {
     if (auth.ip) headers['X-Video-Ip'] = String(auth.ip);
     const octopus = data.isOctopus === true;
     return sources.map((source) => {
-      let videoURL = absoluteURL(source.src);
-      if (octopus && /\/playlist\.m3u8(?:[?#].*)?$/i.test(videoURL)) {
-        videoURL = videoURL.replace(/\/playlist\.m3u8(?=([?#]|$))/i, '/playlist_vp9.m3u8');
-      }
+      const videoURL = absoluteURL(source.src);
       if (!/^https:\/\//i.test(videoURL)) throw new Error('HentaiHaven player API returned an invalid video URL');
       return {
         url: videoURL,
