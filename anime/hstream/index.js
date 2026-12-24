@@ -21,9 +21,12 @@ class Source {
       const image = $(el).find('img').first().attr('src') || $(el).find('img').first().attr('data-src');
       const title = $(el).find('img').first().attr('alt') || $(el).text().trim().split('\n').map(x => x.trim()).filter(Boolean)[1];
       if (!href || !title || !image || href.indexOf('#') >= 0) return;
-      const id = href.indexOf('http') === 0 ? href : BASE + (href.charAt(0) === '/' ? href : '/' + href);
+      const episodeUrl = href.indexOf('http') === 0 ? href : BASE + (href.charAt(0) === '/' ? href : '/' + href);
+      const slug = episodeUrl.split('/').pop().replace(/-\d+$/, '');
+      const id = BASE + '/hentai/' + slug;
+      const seriesTitle = title.trim().replace(/\s+-\s+\d+$/, '');
       if (results.some(item => item.mangaId === id)) return;
-      results.push({ mangaId: id, title: title.trim(), image: image.indexOf('http') === 0 ? image : BASE + image });
+      results.push({ mangaId: id, title: seriesTitle, image: image.indexOf('http') === 0 ? image : BASE + image });
     });
     const next = $('a[rel="next"]').attr('href') || '';
     return { results, metadata: next ? { page: page + 1 } : undefined };
@@ -61,7 +64,7 @@ class Source {
       const match = title.match(/(?:-|Episode\s*)(\d+)\s*$/i);
       chapters.push({ id, name: title.trim(), number: match ? Number(match[1]) : chapters.length + 1, time: 0, group: '', volume: '' });
     });
-    if (!chapters.some(ch => ch.id === mangaId)) {
+    if (!chapters.length) {
       const title = $('h1').first().text().trim() || mangaId.split('/').pop();
       const match = title.match(/(?:-|Episode\s*)(\d+)\s*$/i);
       chapters.push({ id: mangaId, name: title, number: match ? Number(match[1]) : 1, time: 0, group: '', volume: '' });
