@@ -30,7 +30,7 @@
         "*.porngamex.com",
         "storage.googleapis.com"
       ],
-      "sha256": "f4418e2254c7e66da42320af08ff28d1aca0b71bcb1863410bddcd8f5b2ea729"
+      "sha256": "a2323d091d778a4905281f3fba5a9a5aa368898bc265ab2ca4ca4442ee0609fa"
     },
     {
       "id": "hentaifox",
@@ -40,12 +40,23 @@
       "website": "https://hentaifox.com",
       "iconUrl": "https://hentaifox.com/images/logo.png",
       "description": "Comics\n\nCatalog・100,000+",
-      "capabilities": ["browse", "search", "details", "chapters", "reader"],
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
       "language": "en",
       "contentRating": "adult",
-      "tags": ["hentai"],
-      "hosts": ["hentaifox.com", "*.hentaifox.com"],
-      "sha256": "f6fbd1a04cacee1d33d158f3e647f333b20f690a0d650901f743d5576bfbea17"
+      "tags": [
+        "hentai"
+      ],
+      "hosts": [
+        "hentaifox.com",
+        "*.hentaifox.com"
+      ],
+      "sha256": "d3b1fb2838ba0bed5cae0deb93dd6c2978291e7361de4c8d364234e6b4306c01"
     },
     {
       "id": "hahomoe",
@@ -55,12 +66,24 @@
       "website": "https://haho.moe",
       "iconUrl": "https://haho.moe/favicon.ico",
       "description": "Anime・Hentai streaming",
-      "capabilities": ["browse", "search", "details", "chapters", "videos"],
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
       "language": "en",
       "contentRating": "adult",
-      "tags": ["hentai"],
-      "hosts": ["haho.moe", "filegasm.com", "*.filegasm.com"],
-      "sha256": "bec519a8fe01a2cd6ee1c00249ff487ed30a35db9af4aa0e5bcbcda09e42cac4"
+      "tags": [
+        "hentai"
+      ],
+      "hosts": [
+        "haho.moe",
+        "filegasm.com",
+        "*.filegasm.com"
+      ],
+      "sha256": "3b3f60765a0084beff0d86626143e1aff6cfcd52e95a7fc7b21936d6c34ded63"
     },
     {
       "id": "comix",
@@ -70,12 +93,22 @@
       "website": "https://comix.ws",
       "iconUrl": "https://favicon.run/favicon?domain=comix.ws&sz=256",
       "description": "Comics・Manga, manhwa, and manhua",
-      "capabilities": ["browse", "search", "details", "chapters", "reader"],
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
       "language": "en",
       "contentRating": "adult",
-      "tags": ["explicit"],
-      "hosts": ["comix.ws"],
-      "sha256": "efd4f5931631eb158f43e32792ea067092e6a344d8103ac8b62650071c8709f5"
+      "tags": [
+        "explicit"
+      ],
+      "hosts": [
+        "comix.ws"
+      ],
+      "sha256": "73ac065aa7b1e5204d5828eb340b66a3177bdb96793a65126e10f714d363f3cb"
     },
     {
       "id": "mangafox",
@@ -99,7 +132,7 @@
         "fmcdn.mfcdn.net",
         "zjcdn.mangafox.me"
       ],
-      "sha256": "2b682331dc42fcab694a6cab12373b7ffd04e72dfab59e6acf64d72e0232e7b5",
+      "sha256": "91cfd188799624ac9fbdd24f89d33d494ff4a40efe77e74ed4f8136278857b43",
       "iconUrl": "https://fanfox.net/favicon.ico"
     },
     {
