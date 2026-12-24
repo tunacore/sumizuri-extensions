@@ -75,6 +75,31 @@
       "tags": ["explicit"],
       "hosts": ["comix.ws"],
       "sha256": "efd4f5931631eb158f43e32792ea067092e6a344d8103ac8b62650071c8709f5"
+    },
+    {
+      "id": "mangafox",
+      "name": "MangaFox",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://fanfox.net",
+      "description": "Read manga on Manga Fox",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader",
+        "genres"
+      ],
+      "language": "en",
+      "contentRating": "safe",
+      "hosts": [
+        "fanfox.net",
+        "fmcdn.mfcdn.net",
+        "zjcdn.mangafox.me"
+      ],
+      "sha256": "2b682331dc42fcab694a6cab12373b7ffd04e72dfab59e6acf64d72e0232e7b5",
+      "iconUrl": "https://fanfox.net/favicon.ico"
     }
   ]
 }
